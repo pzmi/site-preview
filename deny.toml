@@ -56,6 +56,12 @@ allow = ["MPL-2.0"]
 crate = "notify"
 allow = ["CC0-1.0"]
 
+# BSL-1.0 (permissive, OSI and FSF approved) is accepted only for `xxhash-rust`, which `notify`
+# 9 depends on for its poll watcher; scoped to the crate (ADR 0087).
+[[licenses.exceptions]]
+crate = "xxhash-rust"
+allow = ["BSL-1.0"]
+
 [bans]
 multiple-versions = "warn"
 # A path dependency must carry a version (preview-cli's does), so a wildcard requirement

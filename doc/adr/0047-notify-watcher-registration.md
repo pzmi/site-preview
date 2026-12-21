@@ -4,7 +4,8 @@ Date: 2026-10-12
 
 ## Status
 
-Accepted (owner, 2026-10-14)
+Accepted (owner, 2026-10-14). Version amended by
+[ADR 0087](0087-move-the-watcher-to-notify-9-and-accept-bsl-1-0-for-xxhash-rust.md): `notify` 9.
 
 ## Context
 

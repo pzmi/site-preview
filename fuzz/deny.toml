@@ -61,6 +61,12 @@ allow = ["MPL-2.0"]
 crate = "notify"
 allow = ["CC0-1.0"]
 
+# BSL-1.0 (permissive, OSI and FSF approved) is accepted only for `xxhash-rust`, which `notify`
+# 9 depends on for its poll watcher; scoped to the crate (ADR 0087).
+[[licenses.exceptions]]
+crate = "xxhash-rust"
+allow = ["BSL-1.0"]
+
 # NCSA (the LLVM project's pre-2019 permissive licence, OSI approved) is accepted only for
 # `libfuzzer-sys`, which bundles libFuzzer's C++ sources. It is fuzz-only: no production
 # crate reaches it, and the root policy does not list it (ADR 0065).
