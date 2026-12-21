@@ -50,7 +50,7 @@ This directory holds the decisions behind site-preview, one file per decision, i
 | [0044](0044-sse-admission-and-absolute-form-scheme.md) | SSE admission order, `HEAD` on the event stream, and the absolute-form scheme | Accepted |
 | [0045](0045-connection-limits-and-bounded-shutdown.md) | Connection limits and a bounded shutdown drain | Accepted |
 | [0046](0046-html-memory-budget-and-warning-sink.md) | HTML memory budget, HEAD parity and the warning sink | Accepted |
-| [0047](0047-notify-watcher-registration.md) | The `notify` watcher: per-directory registration, failure reports, scoped CC0-1.0 exception | Accepted |
+| [0047](0047-notify-watcher-registration.md) | The `notify` watcher: per-directory registration, failure reports, scoped CC0-1.0 exception | Accepted. Amended by 0087 |
 | [0048](0048-watcher-callback-bridge.md) | The watcher's callback bridge: bounded queue, loss and failure flags, adapter-side filtering | Accepted. Amended by 0067 |
 | [0049](0049-watcher-pipeline-task.md) | The watcher pipeline task: deadline-only timer, reconcile hook, cancellation and watcher warnings | Accepted |
 | [0050](0050-watch-set-reconciliation.md) | Watch-set reconciliation: source-held hints, voided entries, in-place refresh, bounded retries | Accepted. Amended by 0051 |
@@ -89,3 +89,4 @@ This directory holds the decisions behind site-preview, one file per decision, i
 | [0084](0084-capture-every-html-start-tag-to-avoid-noscript-scanner-panics.md) | Capture every HTML start tag to avoid noscript scanner panics | Proposed |
 | [0085](0085-rotate-small-mutation-batches.md) | Rotate small scheduled mutation batches | Proposed |
 | [0086](0086-codecov-upload-checks-out-the-reported-commit.md) | Codecov upload checks out the reported commit | Proposed |
+| [0087](0087-move-the-watcher-to-notify-9-and-accept-bsl-1-0-for-xxhash-rust.md) | Move the watcher to notify 9 and accept BSL-1.0 for xxhash-rust | Proposed |

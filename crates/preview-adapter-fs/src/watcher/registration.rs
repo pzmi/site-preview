@@ -145,9 +145,13 @@ impl From<&notify::Error> for WatchFault {
             },
             notify::ErrorKind::PathNotFound | notify::ErrorKind::WatchNotFound => Self::NotFound,
             notify::ErrorKind::MaxFilesWatch => Self::WatchLimitReached,
-            notify::ErrorKind::Generic(_) | notify::ErrorKind::InvalidConfig(_) => {
-                Self::Unavailable
-            }
+            // notify 9 reports an FSEvents stream that cannot start as `WatchStartFailed`
+            // (notify 8 said `Generic`); `ErrorKind` is non-exhaustive, so a kind added later
+            // is the watcher being unavailable too.
+            notify::ErrorKind::Generic(_)
+            | notify::ErrorKind::InvalidConfig(_)
+            | notify::ErrorKind::WatchStartFailed
+            | _ => Self::Unavailable,
         }
     }
 }
@@ -637,6 +641,7 @@ mod tests {
             notify::Error::io(io::Error::from(io::ErrorKind::NotFound)),
             notify::Error::io(io::Error::from(io::ErrorKind::OutOfMemory)),
             notify::Error::generic("text that must not leak"),
+            notify::Error::new(notify::ErrorKind::WatchStartFailed),
         ];
 
         // when
@@ -651,6 +656,7 @@ mod tests {
                 WatchFault::PermissionDenied,
                 WatchFault::NotFound,
                 WatchFault::Io(io::ErrorKind::OutOfMemory),
+                WatchFault::Unavailable,
                 WatchFault::Unavailable,
             ]
         );

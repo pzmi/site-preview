@@ -5,7 +5,8 @@
 # dev-dependencies (test tools) or build-only dependencies.
 
 # Licences the shipped graph may use: the permissive set of deny.toml plus the exceptions it
-# scopes per crate (MPL-2.0 for the four crates of ADR 0043, CC0-1.0 for notify, ADR 0047). A
+# scopes per crate (MPL-2.0 for the four crates of ADR 0043, CC0-1.0 for notify, ADR 0047;
+# BSL-1.0 for xxhash-rust, ADR 0087). A
 # crate under any other licence makes the generator fail; widen this only together with
 # deny.toml and an ADR.
 accepted = [
@@ -18,6 +19,7 @@ accepted = [
     "Zlib",
     "MPL-2.0",
     "CC0-1.0",
+    "BSL-1.0",
 ]
 
 ignore-dev-dependencies = true
