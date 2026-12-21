@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, channel};
 use std::time::Duration;
 
-use preview_domain::{ChangeEvent, ChangeKind, Component, RelPath};
+use preview_domain::{ChangeEvent, ChangeKind, Component, RelPath, classify};
 use preview_testkit::poll::wait_until;
 use tempfile::TempDir;
 
@@ -1121,9 +1121,14 @@ fn should_notify_root_removal_when_emptied_root_is_removed() {
     // nothing
     fs::remove_dir(&site.display_path).expect("remove the root");
 
-    // then: the parent's watch reports it as a change on the root, whose reconcile finds the
-    // root removed
+    // then: it is reported as a change on the root that asks for a reconcile (every such
+    // change is a full one), and that reconcile finds the root removed. The kind is the
+    // backend's: inotify's parent watch says `DirectoryChanged`; FSEvents can say so too, or,
+    // first, `Remove` from the root's own stream ("root changed", notify 9, when FSEvents sets
+    // no type flag), which classifies as `Rescan`
     let mut changes = Vec::new();
+    let asks_reconcile =
+        |change: &ChangeEvent| change.path.is_root() && classify(change).requests_reconcile();
     let delivered = wait_until(DEADLINE, "the root's removal delivered", || {
         while let Some(batch) = poll_next(&mut source) {
             match batch {
@@ -1131,16 +1136,17 @@ fn should_notify_root_removal_when_emptied_root_is_removed() {
                 other => panic!("unexpected batch: {other:?}"),
             }
         }
-        changes.iter().any(|change| change.path.is_root())
+        changes.iter().any(asks_reconcile)
     });
     let after = source.reconcile_changed(&site.dir);
     assert!(!before.root_removed, "{before:?}");
     assert!(delivered.is_ok(), "changes: {changes:?}");
     assert!(
-        changes.contains(&ChangeEvent {
-            kind: ChangeKind::DirectoryChanged,
-            path: RelPath::root(),
-        }),
+        changes
+            .iter()
+            .filter(|change| change.path.is_root())
+            .all(|change| change.kind == ChangeKind::DirectoryChanged
+                || change.kind == ChangeKind::Remove),
         "{changes:?}"
     );
     assert!(after.root_removed, "{after:?}");
