@@ -107,7 +107,7 @@ contains = true
 # `cargo xtask conformance` runs Quint with `--backend typescript`, so its evaluator is the
 # locked package and nothing is downloaded at run time (ADR 0052).
 [tools.quint]
-version = "0.34.0"
+version = "0.35.0"
 method = "lockfile"
 lockfile = "formal/package-lock.json"
 
